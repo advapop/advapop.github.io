@@ -292,7 +292,7 @@ a{color:inherit}
     if(ids.includes(id)){e.preventDefault();show(id,true);a.blur();}
   });
   window.addEventListener('popstate',e=>show((e.state&&e.state.id)||(location.hash||'#home').slice(1),false));
-  show((location.hash||'#home').slice(1),false);
+  try{ if(location.hash) history.replaceState({id:'home'},'',location.pathname+location.search); else history.replaceState({id:'home'},''); }catch(e){} show('home',false);
 })();
 </script>
 </body>
