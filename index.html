@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תיק עבודות – אדווה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--ink:#111111;--ink-2:#444444;--muted:#8a8a8a;--line:#111111;--hair:#e6e6e6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111111;--ink:#f4f4f4;--ink-2:#c8c8c8;--muted:#8f8f8f;--line:#f4f4f4;--hair:#2c2c2c}}
+:root[data-theme="dark"]{--bg:#111111;--ink:#f4f4f4;--ink-2:#c8c8c8;--muted:#8f8f8f;--line:#f4f4f4;--hair:#2c2c2c}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Heebo",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:17.5px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.view[hidden]{display:none!important}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1200px;margin:0 auto;padding:0 28px;height:58px;display:flex;align-items:center;gap:20px}
+.logo{font-weight:800;text-decoration:none;white-space:nowrap;font-size:17px}
+.tabs{display:flex;gap:2px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{text-decoration:none;font-size:15px;padding:6px 12px;white-space:nowrap;border-bottom:2px solid transparent}
+.tabs a:hover{border-bottom-color:var(--hair)}
+.tabs a[aria-current="page"]{border-bottom-color:var(--ink);font-weight:700}
+@media (max-width:700px){.bar .in{padding:0 14px;gap:10px}.logo{display:none}.tabs{margin:0}.tabs a{font-size:14.5px;padding:6px 9px}}
+
+/* home: 4 rectangles */
+.home{max-width:1200px;margin:0 auto;padding:36px 28px 40px;min-height:calc(100svh - 59px);display:flex;flex-direction:column}
+.home-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.home-head h1{font-size:clamp(30px,3.6vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0}
+.home-head p{margin:0;color:var(--ink-2)}
+.grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border:1px solid var(--line)}
+.box{display:flex;flex-direction:column;justify-content:space-between;padding:30px 32px;text-decoration:none;min-height:230px;transition:background .2s,color .2s}
+.box:nth-child(1),.box:nth-child(2){border-bottom:1px solid var(--line)}
+.box:nth-child(odd){border-inline-end:1px solid var(--line)}
+.box .num{font-size:14px;color:var(--muted)}
+.box h2{font-size:clamp(34px,4.4vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:0}
+.box p{margin:10px 0 0;color:var(--ink-2);max-width:440px;font-size:16px;line-height:1.55}
+.box .go{font-size:15px;font-weight:500;margin-top:14px}
+.box:nth-child(1){--hc:#8CBEFD}.box:nth-child(2){--hc:#FFD246}.box:nth-child(3){--hc:#E96747}.box:nth-child(4){--hc:#59B15F}.box:hover,.box:focus-visible{background:var(--hc);color:#111;outline:none}
+.box:hover p,.box:focus-visible p,.box:hover .num,.box:focus-visible .num{color:#111}
+@media (max-width:700px){
+  .home{padding:24px 14px 30px}
+  .grid{grid-template-columns:1fr;grid-template-rows:none}
+  .box{min-height:170px;padding:24px 20px;border-inline-end:0!important;border-bottom:1px solid var(--line)}
+  .box:last-child{border-bottom:0}
+}
+
+/* inner pages */
+.page{max-width:760px;margin:0 auto;padding:44px 28px 20px}
+@media (max-width:600px){.page{padding:30px 16px 10px}body{font-size:16.5px}}
+.back{display:inline-block;font-size:15px;color:var(--muted);text-decoration:none;margin-bottom:26px}
+.back:hover{color:var(--ink)}
+.eyebrow{font-size:14px;color:var(--muted);margin:0 0 10px}
+.page h1{font-size:clamp(38px,5.4vw,62px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0 0 10px}
+.page h1 .w2{color:var(--hc)}.tagline{font-size:clamp(20px,2.2vw,25px);font-weight:500;margin:0 0 8px}
+.meta-line{font-size:15px;color:var(--muted);margin:0 0 34px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.page h2{font-size:21px;font-weight:800;margin:34px 0 8px}
+.page p{margin:0 0 14px;color:var(--ink-2)}
+.page ul,.page ol{margin:6px 0 14px;padding-inline-start:22px;color:var(--ink-2)}
+.page li{margin-bottom:8px}
+.page li b{color:var(--ink)}
+.note{font-size:14.5px;color:var(--muted);border-top:1px solid var(--hair);padding-top:16px;margin-top:34px}
+.cta-link{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:11px 22px;border:1px solid var(--line);text-decoration:none;font-weight:700}
+.cta-link:hover{background:var(--ink);color:var(--bg)}.cta-row{display:flex;flex-wrap:wrap;gap:12px}.cta-link.solid{background:var(--ink);color:var(--bg)}.cta-link.solid:hover{background:var(--bg);color:var(--ink)}.view .cta-link,.view .cta-link.solid{background:var(--hc);border-color:var(--hc);color:#111}.view .cta-link:hover{background:#111;border-color:#111;color:var(--hc)}
+.timeline{list-style:none;padding:0!important;margin:6px 0 14px}
+.timeline li{padding-bottom:12px;margin:0;border-bottom:1px solid var(--hair);margin-bottom:12px}
+.timeline li:last-child{border-bottom:0}
+.timeline .yr{display:block;font-size:13.5px;color:var(--muted)}
+.timeline b{display:block;color:var(--ink)}
+.plain{color:var(--ink-2)}
+.contact-lines a{display:block;text-decoration:none;font-weight:500;color:var(--ink);margin-bottom:4px}
+.p-end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:44px;padding:22px 0 50px;border-top:1px solid var(--line)}
+.p-end a{text-decoration:none;font-weight:500}
+.p-end a:hover{text-decoration:underline}
+@media print{.bar,.p-end{display:none}.view[hidden]{display:block!important}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="in">
+    <a class="logo" href="#home">אדווה הלביץ פופובסקי</a>
+    <nav class="tabs" aria-label="מעבר בין הדפים">
+      <a href="#about" data-to="about">נעים להכיר</a>
+      <a href="#driving" data-to="driving">נהיגה חברתית</a>
+      <a href="#rail" data-to="rail">מצפון לדרום</a>
+      <a href="#quality" data-to="quality">איכות 2026</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HOME ============ -->
+<section class="view" data-view="home">
+  <div class="home">
+    <div class="home-head">
+      <h1>אדווה <span class="w2">הלביץ פופובסקי</span></h1>
+      <p>מפתחת ומעצבת למידה · תיק עבודות</p>
+    </div>
+    <nav class="grid" aria-label="דפים">
+      <a class="box" href="#about"><span class="num">01</span><div><h2>נעים להכיר</h2><p>מי אני, איך אני עובדת ומאיפה הגעתי לפיתוח למידה.</p><div class="go">כניסה ←</div></div></a>
+      <a class="box" href="#driving"><span class="num">02</span><div><h2>נהיגה חברתית</h2><p>שומר סף: עומדים לצד, לא מהצד. לומדה אינטראקטיבית לבני נוער.</p><div class="go">כניסה ←</div></div></a>
+      <a class="box" href="#rail"><span class="num">03</span><div><h2>מצפון לדרום</h2><p>מסביב לישראל ב־60 דקות: הופכים למידה על מטוס למסע אינטראקטיבי.</p><div class="go">כניסה ←</div></div></a>
+      <a class="box" href="#quality"><span class="num">04</span><div><h2>איכות 2026</h2><p>הופכים נוהל לחוויית משמרת: לומדת איכות ובטיחות מזון.</p><div class="go">כניסה ←</div></div></a>
+    </nav>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="view" data-view="about" hidden style="--hc:#8CBEFD">
+  <article class="page">
+    <a class="back" href="#home">→ חזרה לדף הראשי</a>
+    <p class="eyebrow">01 · נעים להכיר</p>
+    <h1>אדווה <span class="w2">הלביץ פופובסקי</span></h1>
+    <p class="tagline">מפתחת ומעצבת למידה</p>
+    <p class="meta-line">חינוך, הוראה, עיצוב ופיתוח למידה</p>
+
+    <p>מפתחת ומעצבת למידה, עם רקע מקצועי בעולמות החינוך, ההוראה, העיצוב ופיתוח פתרונות למידה. אני אוהבת לשלב חשיבה פדגוגית, ראייה מערכתית ויצירתיות כדי להוביל תהליכים משלב הרעיון ועד ליישום.</p>
+
+
+    <h2>איך אני עובדת</h2>
+    <ol>
+      <li><b>ניתוח צרכים:</b> שיחות עם מומחי תוכן, הגדרת קהל יעד, והפער בין הקיים לרצוי.</li>
+
+      <li><b>בחירת תמהיל:</b> מה נלמד בלומדה, מה בכיתה, מה בסימולציה ומה בעבודת צוות.</li>
+      <li><b>כתיבת תסריט:</b> נרטיב, מסכים, אינטראקציות, משובים והנחיות הפקה מפורטות.</li>
+      <li><b>הפקה ופיתוח:</b> ליווי הפקה, עבודה ב־Articulate, בכלי עיצוב ובכלי AI, בדיקות והטמעה.</li>
+    </ol>
+
+    <nav class="p-end"><a href="#home">→ חזרה לדף הראשי</a><a href="#driving">הבא: נהיגה חברתית ←</a></nav>
+  </article>
+</section>
+
+<!-- ============ DRIVING ============ -->
+<section class="view" data-view="driving" hidden style="--hc:#FFD246">
+  <article class="page">
+    <a class="back" href="#home">→ חזרה לדף הראשי</a>
+    <p class="eyebrow">02 · שומר סף – נהיגה חברתית</p>
+    <h1>נהיגה <span class="w2">חברתית</span></h1>
+    <p class="tagline">עומדים לצד. לא מהצד.</p>
+    <p class="meta-line">פיתוח חוויית למידה דיגיטלית | פרויקט במסגרת קורס פיתוח למידה</p>
+
+    <h2>על הפרויקט</h2>
+    <p>פיתוח לומדה אינטראקטיבית לבני נוער בגילאי 16–18, העוסקת בנהיגה חברתית ובהשפעת הסביבה על התנהגות הנהג הצעיר.</p>
+    <p>הלמידה מתמקדת בחיבור שבין ידע ומיומנויות נהיגה לבין התמודדות עם מצבים חברתיים, לחץ חברתי וקבלת החלטות בכביש.</p>
+
+    <h2>נקודת המוצא: להבין את הלומדים ואת צורכי הלמידה</h2>
+    <p>תהליך הפיתוח החל בניתוח אוכלוסיית היעד ובמיפוי הכשירויות הנדרשות. בחנתי ידע, מיומנויות, ערכים ותפיסות, לצד שכיחות המצבים, רמת הקריטיות שלהם והקושי בביצוע.</p>
+    <p>הניתוח שימש בסיס להגדרת מוקדי הלמידה ולבחירת המצבים וההתנסויות שיופיעו בלומדה.</p>
+
+    <h2>הפתרון הפדגוגי</h2>
+    <p>פיתחתי חוויית למידה אינטראקטיבית המבוססת על מצבים מעולם הנהיגה של בני נוער. באמצעות דמויות, תרחישים, המחשות ושאלות, הלומדים נדרשים לבחון מצבים, לשקול אפשרויות ולקבל החלטות.</p>
+    <p>במקום להסתפק בהעברת מידע, הלומדה מזמנת התמודדות עם שאלות מעשיות וחברתיות שעולות בסביבת הנהג הצעיר.</p>
+    <p>הלומדה מבוססת על <b>מודל הרמזור לזיהוי מצבי סיכון</b>: ירוק – זורמים, צהוב – בודקים, אדום – עוצרים ומתערבים. המודל מתרגם סיטואציה חברתית מורכבת לצבע, ומשם להחלטה איך לפעול.</p>
+
+    <h2>החלטות מרכזיות בפיתוח</h2>
+    <ul>
+      <li><b>למידה בהקשר:</b> שימוש בסיטואציות מעולם התוכן המוכר לבני הנוער.</li>
+      <li><b>תרחישים וקבלת החלטות:</b> הצגת מצבים שמחייבים את הלומדים לחשוב ולבחון את התנהגותם.</li>
+      <li><b>חיבור בין ידע להתנהגות:</b> שילוב היבטים תעבורתיים עם השפעה חברתית וערכים.</li>
+      <li><b>למידה אינטראקטיבית:</b> שאלות, בחירות ומשובים כחלק מתהליך הלמידה.</li>
+    </ul>
+
+    <h2>תהליך הפיתוח והתפקיד שלי</h2>
+    <p>הובלתי את הפרויקט מקצה לקצה:</p>
+    <ol>
+      <li>היכרות עם אוכלוסיית היעד וניתוח כשירויות.</li>
+      <li>אפיון מטרות הלמידה ותכנון הפתרון הפדגוגי.</li>
+      <li>כתיבת התסריט, התרחישים, השאלות והמשובים.</li>
+      <li>עיצוב ופיתוח הלומדה ב־Articulate.</li>
+    </ol>
+
+    <h2>מה הפרויקט מדגים?</h2>
+    <p>יכולת להוביל תהליך פיתוח למידה מלא: החל מניתוח הצורך והלומדים, דרך קבלת החלטות פדגוגיות ועד ליצירת תוצר דיגיטלי אינטראקטיבי.</p>
+
+    <h2>לצפייה בפרויקט</h2>
+    <div class="cta-row">
+      <a class="cta-link" href="https://social-driving.vercel.app/" target="_blank" rel="noopener">לצפייה בתסריט ←</a>
+      <a class="cta-link solid" href="https://360.articulate.com/review/content/908f7b37-cd82-41d4-8bec-f85133fe0b09/review" target="_blank" rel="noopener">לצפייה בלומדה ←</a>
+    </div>
+
+    <nav class="p-end"><a href="#home">→ חזרה לדף הראשי</a><a href="#rail">הבא: מצפון לדרום ←</a></nav>
+  </article>
+</section>
+
+<!-- ============ RAIL ============ -->
+<section class="view" data-view="rail" hidden style="--hc:#E96747">
+  <article class="page">
+    <a class="back" href="#home">→ חזרה לדף הראשי</a>
+    <p class="eyebrow">03 · מצפון לדרום</p>
+    <h1>מצפון <span class="w2">לדרום</span></h1>
+    <p class="tagline">הופכים למידה על מטוס למסע אינטראקטיבי</p>
+    <p class="meta-line">פיתוח חוויית למידה משולבת | מצגת פרונטלית ולומדה</p>
+
+    <h2>על הפרויקט</h2>
+    <p>פיתוח לומדה אינטראקטיבית העוסקת בהיכרות עם המטוס, סביבת שדה התעופה וכללי הטיסה הבטוחה. במקום להציג מידע כרצף של הסברים, בחרתי להפוך את התוכן למסע חווייתי במטוס, מצפון הארץ ועד דרומה.</p>
+    <p>זהו פרויקט משולב של שני תוצרים: <b>מצגת לשיעור פרונטלי</b>, ו<b>לומדה לעיבוד הלמידה באופן עצמאי</b>. התסריטים של שני התוצרים מספרים יחד את סיפור הטיסה.</p>
+
+    <h2>הרעיון הפדגוגי</h2>
+    <p>הלומדים מצטרפים לצוות המטוס ויוצאים למשימת טיסה: לוודא שהמטוס מוכן לצאת לדרך ולהגיע ליעדו בבטחה.</p>
+    <p>לאורך המסע הם פוגשים נקודות ציון, אתגרים ומשימות שמאפשרים להם להכיר את עולם המטוס דרך התנסות פעילה.</p>
+
+    <h2>החלטות מרכזיות בפיתוח</h2>
+    <ul>
+      <li><b>סיפור מסגרת:</b> יצירת משימה שמחברת את הלומדים לתוכן ומייצרת רצף למידה.</li>
+      <li><b>משחקיות:</b> מסלול התקדמות, כרטיסי טיסה, מחסומים ומסלולים מהירים שמייצרים מוטיבציה להמשיך.</li>
+      <li><b>למידה פעילה:</b> שילוב שאלות, זיהוי מצבי סיכון, התאמות וסידור אירועים ברצף.</li>
+      <li><b>משוב לימודי:</b> שימוש במשובים המסבירים את התשובה ומחזקים את הבנת התוכן.</li>
+      <li><b>למידה בהקשר:</b> הצגת כללי הבטיחות בתוך מצבים מחיי היום־יום בשדה התעופה ובמטוס.</li>
+    </ul>
+
+    <h2>התפקיד שלי</h2>
+    <p>אחריות על אפיון הלומדה ומטרות הלמידה, פיתוח הרעיון הפדגוגי, כתיבת התסריט ועיצוב חוויית הלמידה.</p>
+
+    <h2>מה הפרויקט מדגים?</h2>
+    <p>יכולת לקחת עולם תוכן מידעתי, לזהות הזדמנויות ללמידה פעילה ולתרגם אותו לחוויית למידה דיגיטלית בעלת סיפור, רצף, אינטראקציות ומשוב.</p>
+
+    <h2>לצפייה בפרויקט</h2>
+    <div class="cta-row">
+      <a class="cta-link solid" href="https://flight-north-to-south.vercel.app/" target="_blank" rel="noopener">לצפייה בתסריט המצגת ←</a>
+      <a class="cta-link solid" href="https://airplan-eops.vercel.app/" target="_blank" rel="noopener">לצפייה בתסריט הלומדה ←</a>
+    </div>
+
+    <p class="note">הפרויקט מוצג באופן חלקי, תוך שמירה על תכנים וחומרים מקצועיים של הארגון.</p>
+
+    <nav class="p-end"><a href="#home">→ חזרה לדף הראשי</a><a href="#quality">הבא: איכות 2026 ←</a></nav>
+  </article>
+</section>
+
+<!-- ============ QUALITY ============ -->
+<section class="view" data-view="quality" hidden style="--hc:#59B15F">
+  <article class="page">
+    <a class="back" href="#home">→ חזרה לדף הראשי</a>
+    <p class="eyebrow">04 · איכות 2026</p>
+    <h1>איכות <span class="w2">2026</span></h1>
+    <p class="tagline">הופכים נוהל לחוויית משמרת</p>
+    <p class="meta-line">פיתוח חוויית למידה דיגיטלית</p>
+
+    <h2>על הפרויקט</h2>
+    <p>פיתוח לומדת חובה בנושא איכות ובטיחות מזון לכלל עובדי המפעלים.</p>
+
+    <h2>הרעיון הפדגוגי</h2>
+    <p>הלומדה בנויה כמשמרת במפעל. מסך הבית הוא קו ייצור, וכל תחנה בו היא פרק. הלומדים בוחרים את סדר הלמידה, ודמות מלווה עם הומור מובילה אותם לאורך הדרך.</p>
+    <p>במקום לקרוא נהלים, הלומדים מתרגלים החלטות שהם פוגשים בשטח.</p>
+
+    <h2>החלטות מרכזיות בפיתוח</h2>
+    <ul>
+      <li><b>ניווט לא ליניארי:</b> קו ייצור כתפריט, שמכבד את הידע הקודם של עובדים ותיקים.</li>
+      <li><b>למידה דרך אבחון:</b> זיהוי חריגות על דמות של עובד, במקום קריאת רשימת כללים.</li>
+      <li><b>התאמה לפי תפקיד:</b> כל עובד רואה מה האחריות שלו בפועל.</li>
+      <li><b>וידאו לפני כללים:</b> כל פרק נפתח בסרטון קצר שנותן סיבה, ורק אחריו מגיע התרגול.</li>
+      <li><b>נגישות:</b> הצהרת הבריאות מוצגת בחמש שפות.</li>
+      <li><b>תרחישים מהשטח:</b> עשר שאלות תרגול, שבהן כל מסיח מייצג התנהגות אמיתית.</li>
+    </ul>
+
+    <h2>התפקיד שלי</h2>
+    <p>אפיון הלומדה ומטרות הלמידה, כתיבת תסריט הלומדה וחמשת תסריטי הווידאו, וכתיבת הנחיות הפקה למעצבים ולאנימטורים.</p>
+
+    <h2>מה הפרויקט מדגים?</h2>
+    <p>יכולת לתרגם תוכן רגולטורי ומורכב לחוויית למידה רלוונטית לקהל רחב ומגוון, ולכתוב תסריט מפורט שמוכן להפקה.</p>
+
+    <h2>לצפייה בפרויקט</h2>
+    <div class="cta-row">
+      <a class="cta-link solid" href="https://quality-x58o.vercel.app/" target="_blank" rel="noopener">לצפייה בתסריט הלומדה ←</a>
+    </div>
+
+    <p class="note">הפרויקט מוצג באופן חלקי, תוך שמירה על תכנים וחומרים מקצועיים של הארגון.</p>
+
+    <nav class="p-end"><a href="#home">→ חזרה לדף הראשי</a><a href="#about">חזרה להתחלה: נעים להכיר ←</a></nav>
+  </article>
+</section>
+
+<script>
+(function(){
+  const views=[...document.querySelectorAll('.view')], ids=views.map(v=>v.dataset.view);
+  const tabs=[...document.querySelectorAll('.tabs a')];
+  const names={home:'תיק עבודות – אדווה',about:'נעים להכיר – אדווה',driving:'נהיגה חברתית – אדווה',rail:'מצפון לדרום – אדווה',quality:'איכות 2026 – אדווה'};
+  function show(id,push){
+    if(!ids.includes(id)) id='home';
+    views.forEach(v=>{v.hidden=v.dataset.view!==id;});
+    tabs.forEach(t=>{ if(t.dataset.to===id) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current'); });
+    document.title=names[id];
+    window.scrollTo(0,0);
+    if(push){ try{history.pushState({id},'','#'+id);}catch(e){} }
+  }
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]'); if(!a) return;
+    const id=a.getAttribute('href').slice(1);
+    if(ids.includes(id)){e.preventDefault();show(id,true);a.blur();}
+  });
+  window.addEventListener('popstate',e=>show((e.state&&e.state.id)||(location.hash||'#home').slice(1),false));
+  show((location.hash||'#home').slice(1),false);
+})();
+</script>
+</body>
+</html>
